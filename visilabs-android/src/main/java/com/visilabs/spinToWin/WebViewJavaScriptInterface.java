@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Random;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class WebViewJavaScriptInterface {
     private static final String LOG_TAG = "Spin to Win : ";
@@ -36,6 +37,8 @@ public class WebViewJavaScriptInterface {
     private String subEmail = "";
     private final Handler mMainHandler = new Handler(Looper.getMainLooper());
     int selectedIndex = -1;
+    // The wheel can be spun only once per page; repeated bridge calls must not draw a new code.
+    private final AtomicBoolean mPromotionCodeRequested = new AtomicBoolean(false);
 
     WebViewJavaScriptInterface(WebViewDialogFragment webViewDialogFragment, String response) {
         this.mWebViewDialogFragment = webViewDialogFragment;
@@ -170,6 +173,10 @@ public class WebViewJavaScriptInterface {
     @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     @JavascriptInterface
     public void getPromotionCode() {
+        if (!mPromotionCodeRequested.compareAndSet(false, true)) {
+            Log.w(LOG_TAG, "getPromotionCode was already called, ignoring the repeated call!");
+            return;
+        }
         String selectedCode = "";
         String selectedSliceText = "";
         String promoAuth;

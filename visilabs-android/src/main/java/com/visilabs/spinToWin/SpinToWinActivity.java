@@ -186,7 +186,7 @@ public class SpinToWinActivity extends FragmentActivity implements SpinToWinComp
     @Override
     public void copyToClipboard(String couponCode, String link) {
         ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-        ClipData clip = ClipData.newPlainText("Coupon Code", couponCode);
+        ClipData clip = com.visilabs.util.ClipboardUtils.newSensitivePlainText("Coupon Code", couponCode);
         clipboard.setPrimaryClip(clip);
         Toast.makeText(getApplicationContext(), getString(R.string.copied_to_clipboard), Toast.LENGTH_LONG).show();
 

@@ -171,7 +171,7 @@ public class VisilabsInAppActivity extends Activity implements IVisilabs {
                 @Override
                 public void onClick(View v) {
                     ClipboardManager clipboard = (ClipboardManager) getApplicationContext().getSystemService(Context.CLIPBOARD_SERVICE);
-                    ClipData clip = ClipData.newPlainText(getString(R.string.coupon_code), mInApp.getActionData().getPromotionCode());
+                    ClipData clip = com.visilabs.util.ClipboardUtils.newSensitivePlainText(getString(R.string.coupon_code), mInApp.getActionData().getPromotionCode());
                     clipboard.setPrimaryClip(clip);
                     Toast.makeText(getApplicationContext(), getString(R.string.copied_to_clipboard), Toast.LENGTH_LONG).show();
 

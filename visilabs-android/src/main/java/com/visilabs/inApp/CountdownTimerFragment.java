@@ -179,7 +179,7 @@ public class CountdownTimerFragment extends Fragment {
                 //TODO: send click report here
                 ClipboardManager clipboard = (ClipboardManager) getActivity().getSystemService(Context.CLIPBOARD_SERVICE);
                 //TODO: get coupon text from the response instead of view here
-                ClipData clip = ClipData.newPlainText(getString(R.string.coupon_code), binding.couponTextTop.getText().toString());
+                ClipData clip = com.visilabs.util.ClipboardUtils.newSensitivePlainText(getString(R.string.coupon_code), binding.couponTextTop.getText().toString());
                 clipboard.setPrimaryClip(clip);
                 Toast.makeText(getActivity(), getString(R.string.copied_to_clipboard), Toast.LENGTH_LONG).show();
 
@@ -207,7 +207,7 @@ public class CountdownTimerFragment extends Fragment {
                 //TODO: send click report here
                 ClipboardManager clipboard = (ClipboardManager) getActivity().getSystemService(Context.CLIPBOARD_SERVICE);
                 //TODO: get coupon text from the response instead of view here
-                ClipData clip = ClipData.newPlainText(getString(R.string.coupon_code), binding.couponTextBot.getText().toString());
+                ClipData clip = com.visilabs.util.ClipboardUtils.newSensitivePlainText(getString(R.string.coupon_code), binding.couponTextBot.getText().toString());
                 clipboard.setPrimaryClip(clip);
                 Toast.makeText(getActivity(), getString(R.string.copied_to_clipboard), Toast.LENGTH_LONG).show();
 

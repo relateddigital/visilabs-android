@@ -181,7 +181,7 @@ public class SpinToWinCodeBannerFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 ClipboardManager clipboard = (ClipboardManager) getActivity().getSystemService(Context.CLIPBOARD_SERVICE);
-                ClipData clip = ClipData.newPlainText("Coupon Code", bannerCode);
+                ClipData clip = com.visilabs.util.ClipboardUtils.newSensitivePlainText("Coupon Code", bannerCode);
                 clipboard.setPrimaryClip(clip);
                 Toast.makeText(getActivity(), getString(R.string.copied_to_clipboard), Toast.LENGTH_LONG).show();
             }

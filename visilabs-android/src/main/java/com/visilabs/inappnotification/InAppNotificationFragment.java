@@ -2103,7 +2103,7 @@ public class InAppNotificationFragment extends Fragment {
             return;
         }
 
-        ClipData clip = ClipData.newPlainText("staticCode", staticCode);
+        ClipData clip = com.visilabs.util.ClipboardUtils.newSensitivePlainText("staticCode", staticCode);
 
         clipboard.setPrimaryClip(clip);
 

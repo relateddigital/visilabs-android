@@ -435,7 +435,8 @@ public final class AppUtils {
             FileOutputStream fos = null;
             try {
                 File htmlFile = new File(spintowinRelatedDigitalCacheDir + "/" + spinToWinFileName + ".html");
-                File jsFile = new File(spintowinRelatedDigitalCacheDir + "/" + spinToWinFileName + ".js");
+                // spin_to_win.html references spin_to_win_modern.js (downloaded from mbls.visilabs.net/spin_to_win_modern.js)
+                File jsFile = new File(spintowinRelatedDigitalCacheDir + "/" + spinToWinFileName + "_modern.js");
 
                 htmlFile.createNewFile();
                 jsFile.createNewFile();

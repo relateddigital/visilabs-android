@@ -161,7 +161,7 @@ public class ScratchToWinActivity extends Activity implements ScratchToWinInterf
             @Override
             public void onClick(View v) {
                 ClipboardManager clipboardManager = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-                ClipData clipData = ClipData.newPlainText("", mScratchToWinMessage.getActiondata().getPromotionCode());
+                ClipData clipData = com.visilabs.util.ClipboardUtils.newSensitivePlainText("", mScratchToWinMessage.getActiondata().getPromotionCode());
                 clipboardManager.setPrimaryClip(clipData);
 
                 Toast.makeText(getApplicationContext(), getString(R.string.copied_to_clipboard), Toast.LENGTH_SHORT).show();

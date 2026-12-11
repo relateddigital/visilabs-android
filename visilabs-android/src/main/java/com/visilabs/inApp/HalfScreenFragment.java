@@ -189,7 +189,7 @@ public class HalfScreenFragment extends Fragment {
     private void copyToClipboard(String text, final android.widget.ImageButton button) {
         if (getActivity() != null) {
             ClipboardManager clipboard = (ClipboardManager) getActivity().getSystemService(Context.CLIPBOARD_SERVICE);
-            ClipData clip = ClipData.newPlainText("Promotion Code", text);
+            ClipData clip = com.visilabs.util.ClipboardUtils.newSensitivePlainText("Promotion Code", text);
             if (clipboard != null) {
                 clipboard.setPrimaryClip(clip);
                 Toast.makeText(getActivity(), getString(R.string.copied_to_clipboard), Toast.LENGTH_SHORT).show();

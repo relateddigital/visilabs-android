@@ -117,7 +117,7 @@ public interface VisilabsApiMethods {
     );
 
     //Methods for js files -- mbls domain
-    @GET("/spin_to_win.js")
+    @GET("/spin_to_win_modern.js")
     Call<ResponseBody> getSpinToWinJsFile(
             @HeaderMap Map<String, String> headers
     );
